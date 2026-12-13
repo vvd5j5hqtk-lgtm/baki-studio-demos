@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Buta Mebel · Mebel dəstləri</title>
+    <meta
+      name="description"
+      content="Yaqut, Milano və digər dəstləri müqayisə edin. Dəstə daxil olan hissələri və ölçüləri mağazadan öyrənin."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.55 "Segoe UI",
+          sans-serif;
+        --paper: #f8f6ef;
+        --ink: #242521;
+        --face: Georgia, serif;
+        --on: white;
+      }
+      body.auto {
+        --paper: #101215;
+        --ink: #fafafa;
+        --face: Arial, sans-serif;
+        --on: #111;
+      }
+      body.fabric {
+        --paper: #faf5f2;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      header,
+      footer,
+      .row,
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      header,
+      footer,
+      section {
+        padding: 0 6vw;
+        max-width: 1680px;
+        margin: auto;
+      }
+      header {
+        min-height: 88px;
+      }
+      .brand {
+        font: 600 clamp(20px, 2vw, 32px) var(--face);
+        letter-spacing: -0.04em;
+        color: var(--accent);
+      }
+      nav {
+        display: flex;
+        gap: 2rem;
+      }
+      nav a:hover,
+      footer a:hover {
+        text-decoration: underline;
+      }
+      .call {
+        border: 1px solid;
+        border-radius: 40px;
+        padding: 10px 18px;
+        font-weight: 600;
+      }
+      section {
+        padding-block: clamp(40px, 6vw, 96px);
+      }
+      .hero,
+      #request {
+        display: grid;
+        grid-template-columns: 1fr 1.08fr;
+        align-items: center;
+        gap: 6vw;
+      }
+      .hero {
+        padding-top: 2vw;
+      }
+      .hero figure {
+        position: relative;
+        margin: 0;
+      }
+      .hero img {
+        height: clamp(480px, 69vh, 840px);
+        width: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .controls {
+        position: absolute;
+        bottom: 18px;
+        right: 18px;
+        gap: 6px;
+      }
+      button,
+      .cta {
+        cursor: pointer;
+        border: none;
+        background: var(--accent);
+        color: var(--on);
+        padding: 16px 24px;
+        display: inline-flex;
+        gap: 22px;
+        align-items: center;
+        justify-content: center;
+        font:
+          600 16px "Segoe UI",
+          sans-serif;
+        border-radius: 50px;
+      }
+      .controls button,
+      dialog button {
+        background: #fff;
+        color: #151515;
+        font-size: 21px;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+      }
+      button:hover,
+      .cta:hover {
+        filter: brightness(0.88);
+      }
+      small {
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--accent);
+      }
+      h1,
+      h2 {
+        font: 400 clamp(44px, 5.5vw, 98px)/1.04 var(--face);
+        letter-spacing: -0.049em;
+        margin: 22px 0;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(35px, 4vw, 68px);
+      }
+      p {
+        max-width: 46ch;
+        margin: 18px 0 30px;
+        opacity: 0.84;
+        font-size: clamp(16px, 1.25vw, 21px);
+      }
+      .hall .hero {
+        position: relative;
+        text-align: center;
+        color: white;
+        min-height: 74vh;
+        display: grid;
+        grid-template-columns: 1fr;
+        isolation: isolate;
+      }
+      .hall .hero figure {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: #16100c;
+      }
+      .hall .hero img {
+        height: 100%;
+        opacity: 0.5;
+      }
+      .hall .hero small {
+        color: white;
+      }
+      .hall .hero p {
+        margin-inline: auto;
+      }
+      .hall .hero h1 {
+        max-width: 16ch;
+        margin-inline: auto;
+      }
+      .hall .cta {
+        background: #fffcf3;
+        color: #422e22;
+      }
+      .fabric .hero img {
+        border-radius: 48% 48% 0 0;
+      }
+      .fabric .hero figure,
+      .reverse .hero figure {
+        order: -1;
+      }
+      .auto h1,
+      .auto h2 {
+        font-weight: 800;
+        text-transform: uppercase;
+        font-style: italic;
+      }
+      .auto h1 {
+        font-size: clamp(38px, 4.7vw, 80px);
+      }
+      .auto button,
+      .auto .cta,
+      .auto .call {
+        border-radius: 3px;
+      }
+      .auto .hero img {
+        object-position: center 55%;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .grid.four {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tile {
+        position: relative;
+        overflow: hidden;
+        background: #222;
+        display: block;
+        padding: 0;
+        border-radius: 0;
+        width: 100%;
+      }
+      .tile img {
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        transition: transform 0.45s;
+        display: block;
+      }
+      .home .tile img,
+      .auto .tile img {
+        aspect-ratio: 1;
+      }
+      .tile:hover img {
+        transform: scale(1.04);
+      }
+      .tile span {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        color: white;
+        background: #121212bd;
+        padding: 6px 12px;
+        border-radius: 30px;
+        font-size: 13px;
+      }
+      .row {
+        margin-bottom: 24px;
+      }
+      .row a {
+        border-bottom: 1px solid;
+      }
+      .band {
+        background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+      }
+      form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      label {
+        font-weight: 600;
+        font-size: 14px;
+        min-width: 0;
+      }
+      input,
+      select,
+      textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #8888;
+        border-radius: 6px;
+        padding: 14px 10px;
+        font:
+          16px "Segoe UI",
+          sans-serif;
+        background: var(--paper);
+        color: inherit;
+        margin-top: 6px;
+      }
+      form > * {
+        grid-column: 1/-1;
+      }
+      label.half {
+        grid-column: auto;
+      }
+      footer {
+        padding-block: 48px;
+      }
+      footer a {
+        display: block;
+        padding: 6px 0;
+      }
+      dialog {
+        background: #151515;
+        color: white;
+        border: 0;
+        padding: 12px;
+        max-width: 94vw;
+      }
+      dialog::backdrop {
+        background: #000c;
+      }
+      dialog img,
+      iframe {
+        display: block;
+        max-width: 85vw;
+        max-height: 72vh;
+        border: 0;
+        margin: auto;
+      }
+      iframe {
+        width: min(420px, 84vw);
+        height: 70vh;
+      }
+      dialog .row {
+        margin: 10px 0 0;
+      }
+      .note {
+        font-size: 13px;
+        opacity: 0.76;
+      }
+      .link {
+        display: inline-block;
+        margin: 12px 16px 0 0;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+      @media (max-width: 800px) {
+        header {
+          min-height: 70px;
+        }
+        nav {
+          display: none;
+        }
+        .call {
+          font-size: 13px;
+          padding: 8px 11px;
+        }
+        .hero,
+        #request {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 26px;
+        }
+        .hero img {
+          height: 46vh;
+          min-height: 320px;
+        }
+        .hero figure {
+          order: -1;
+        }
+        .fabric .hero img {
+          border-radius: 42vw 42vw 0 0;
+        }
+        .hall .hero {
+          padding-block: 80px;
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .tile span {
+          left: 6px;
+          bottom: 6px;
+          font-size: 11px;
+        }
+        .brand {
+          max-width: 57%;
+        }
+        .auto h1 {
+          font-size: clamp(32px, 8vw, 50px);
+        }
+        .hall .hero img {
+          min-height: 0;
+        }
+        .row {
+          gap: 0;
+        }
+        footer {
+          align-items: start;
+          flex-direction: column;
+        }
+        h1 {
+          font-size: clamp(37px, 10vw, 60px);
+        }
+        .controls button {
+          width: 40px;
+          height: 40px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .tile img {
+          transition: none;
+        }
+      }
+      .tile span {
+        max-width: 90%;
+        text-align: left;
+        border-radius: 8px;
+      }
+      .tile img {
+        aspect-ratio: 3/4 !important;
+      }
+      .hero img {
+        object-fit: cover;
+      }
+      .grid {
+        align-items: start;
+      }
+    </style>
+  </head>
+  <body class="home" style="--accent: #553840">
+    <header>
+      <a class="brand" href="#">Buta Mebel</a>
+      <nav>
+        <a href="#gallery">Qalereya</a><a href="#request">Ölçü və qiymət</a
+        ><a href="#contact">Əlaqə</a>
+      </nav>
+      <a class="call" href="tel:+994704026601">070 402 66 01</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small>Mebel dəstləri</small>
+          <h1>Bir otaq, bütöv bir dəst.</h1>
+          <p>
+            Yaqut, Milano və digər dəstləri müqayisə edin. Dəstə daxil olan
+            hissələri və ölçüləri mağazadan öyrənin.
+          </p>
+          <a class="cta" href="#gallery">Nümunələrə bax ↓</a>
+        </div>
+        <figure>
+          <img src="0.webp" alt="Yaqut" />
+          <div class="controls">
+            <button value="-1" aria-label="Əvvəlki şəkil">←</button
+            ><button value="1" aria-label="Növbəti şəkil">→</button>
+          </div>
+        </figure>
+      </section>
+      <section id="gallery">
+        <div class="row">
+          <h2>Modellər</h2>
+          <a href="https://www.instagram.com/butamebel.az/">Instagram ↗</a>
+        </div>
+        <div class="grid">
+          <a class="tile" href="https://www.instagram.com/p/Dgz5hm2gaJO/"
+            ><img src="0.webp" alt="Yaqut" loading="lazy" /><span
+              >Yaqut</span
+            ></a
+          ><a class="tile" href="https://www.instagram.com/p/Dgu7XgWoicV/"
+            ><img src="1.webp" alt="Milano" loading="lazy" /><span
+              >Milano</span
+            ></a
+          ><a class="tile" href="https://www.instagram.com/p/Dgu7ckJoZb_/"
+            ><img src="2.webp" alt="Alpen" loading="lazy" /><span
+              >Alpen</span
+            ></a
+          ><a class="tile" href="https://www.instagram.com/p/Dgu7lkbIVD7/"
+            ><img src="3.webp" alt="Sion" loading="lazy" /><span>Sion</span></a
+          ><a class="tile" href="https://www.instagram.com/p/Dgu-sPhIwEu/"
+            ><img src="5.webp" alt="Gold · yataq otağı" loading="lazy" /><span
+              >Gold · yataq otağı</span
+            ></a
+          ><a class="tile" href="https://www.instagram.com/p/Dgu-1FRo-hv/"
+            ><img src="6.webp" alt="Gold · qonaq otağı" loading="lazy" /><span
+              >Gold · qonaq otağı</span
+            ></a
+          >
+        </div>
+      </section>
+      <div class="band">
+        <section id="request">
+          <div>
+            <small>Buta Mebel</small>
+            <h2>Ölçü və qiymət</h2>
+            <p>
+              Bir və ya bir neçə nümunə seçin. Mövcudluğu və cari qiyməti
+              WhatsApp-da mağaza ilə dəqiqləşdirin.
+            </p>
+            <a class="link" href="tel:+994704026601">Zəng et ↗</a>
+          </div>
+          <form data-phone="994704026601">
+            <fieldset style="border: 1px solid #9996">
+              <legend>Seçiminiz</legend>
+              <label style="display: block; padding: 6px"
+                ><input
+                  style="width: auto; display: inline; accent-color: #553840"
+                  type="checkbox"
+                  name="Model"
+                  value="Yaqut https://www.instagram.com/p/Dgz5hm2gaJO/"
+                />
+                Yaqut</label
+              ><label style="display: block; padding: 6px"
+                ><input
+                  style="width: auto; display: inline; accent-color: #553840"
+                  type="checkbox"
+                  name="Model"
+                  value="Milano https://www.instagram.com/p/Dgu7XgWoicV/"
+                />
+                Milano</label
+              ><label style="display: block; padding: 6px"
+                ><input
+                  style="width: auto; display: inline; accent-color: #553840"
+                  type="checkbox"
+                  name="Model"
+                  value="Alpen https://www.instagram.com/p/Dgu7ckJoZb_/"
+                />
+                Alpen</label
+              ><label style="display: block; padding: 6px"
+                ><input
+                  style="width: auto; display: inline; accent-color: #553840"
+                  type="checkbox"
+                  name="Model"
+                  value="Sion https://www.instagram.com/p/Dgu7lkbIVD7/"
+                />
+                Sion</label
+              ><label style="display: block; padding: 6px"
+                ><input
+                  style="width: auto; display: inline; accent-color: #553840"
+                  type="checkbox"
+                  name="Model"
+                  value="Gold · yataq otağı https://www.instagram.com/p/Dgu-sPhIwEu/"
+                />
+                Gold · yataq otağı</label
+              ><label style="display: block; padding: 6px"
+                ><input
+                  style="width: auto; display: inline; accent-color: #553840"
+                  type="checkbox"
+                  name="Model"
+                  value="Gold · qonaq otağı https://www.instagram.com/p/Dgu-1FRo-hv/"
+                />
+                Gold · qonaq otağı</label
+              >
+            </fieldset>
+            <label class="half"
+              >En (sm)<input name="En (sm)" type="number" min="1" /></label
+            ><label class="half"
+              >Dərinlik (sm)<input
+                name="Dərinlik (sm)"
+                type="number"
+                min="1" /></label
+            ><label
+              >Dəstdə istədiyiniz hissələr<textarea
+                name="Qeyd"
+                maxlength="250"
+              ></textarea></label
+            ><button>WhatsApp-da davam et ↗</button>
+            <div class="note">
+              Mesajı WhatsApp-da yoxlayıb göndərə bilərsiniz.
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+    <footer id="contact">
+      <div>
+        <div class="brand">Buta Mebel</div>
+        Demo sayt
+      </div>
+      <div>
+        Xırdalan, Nizami Gəncəvi 117<br /><a
+          href="https://www.google.com/maps/search/?api=1&amp;query=Buta%20Mebel%20X%C4%B1rdalan%2C%20Nizami%20G%C9%99nc%C9%99vi%20117"
+          >Xəritədə axtar ↗</a
+        >
+      </div>
+      <div>
+        <a href="tel:+994704026601">070 402 66 01</a
+        ><a href="https://www.instagram.com/butamebel.az/">@butamebel.az ↗</a>
+      </div>
+    </footer>
+    <dialog aria-label="Paylaşım">
+      <div></div>
+      <div class="row">
+        <button aria-label="Bağla">×</button
+        ><a
+          href="https://www.instagram.com/butamebel.az/"
+          target="_blank"
+          rel="noopener"
+          >Instagram ↗</a
+        ><button
+          class="choose"
+          style="width: auto; padding: 0 14px; font-size: 15px"
+        >
+          Seç
+        </button>
+      </div>
+    </dialog>
+    <script>
+      const form = document.querySelector("form");
+      const dateField = form.querySelector("[type=date]");
+      if (dateField)
+        dateField.min = new Intl.DateTimeFormat("sv-SE", {
+          timeZone: "Asia/Baku",
+        }).format(new Date());
+      const tiles = Array.from(document.querySelectorAll(".tile"));
+      const hero = document.querySelector("figure img");
+      let current = 0;
+      document.querySelectorAll(".controls button").forEach((button) => {
+        button.onclick = () => {
+          current =
+            (current + Number(button.value) + tiles.length) % tiles.length;
+          const photo = tiles[current].querySelector("img");
+          hero.src = photo.src;
+          hero.alt = photo.alt;
+        };
+      });
+      const viewer = document.querySelector("dialog");
+      const content = viewer.querySelector("div");
+      const source = viewer.querySelector("a");
+      const models = form.querySelectorAll("input[type=checkbox]");
+      tiles.forEach((tile, index) => {
+        const photo = tile.querySelector("img");
+
+        tile.onclick = (event) => {
+          event.preventDefault();
+          source.href = tile.href;
+          let media = photo.cloneNode();
+          media.loading = "eager";
+          if (tile.href.includes("/reel/") && navigator.onLine) {
+            media = document.createElement("iframe");
+            media.title = photo.alt;
+            media.src = tile.href + "embed/";
+            media.allowFullscreen = true;
+          }
+          content.replaceChildren(media);
+          viewer.showModal();
+          viewer.querySelector(".choose").onclick = () => {
+            models[index].checked = true;
+            viewer.close();
+            location.hash = "request";
+            models[index].focus();
+          };
+        };
+      });
+      viewer.querySelector("button").onclick = () => viewer.close();
+      viewer.onclose = () => content.replaceChildren();
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        const lines = ["Salam! Məlumat almaq istəyirəm."];
+        for (const [key, value] of new FormData(form)) {
+          if (value.trim())
+            lines.push(
+              (key === "model" ? "Paylaşım" : key) + " — " + value.trim(),
+            );
+        }
+        window.open(
+          "https://wa.me/" +
+            form.dataset.phone +
+            "?text=" +
+            encodeURIComponent(lines.join("\n")),
+          "_blank",
+          "noopener",
+        );
+      };
+    </script>
+  </body>
+</html>
